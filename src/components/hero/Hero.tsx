@@ -89,8 +89,10 @@ export function Hero() {
       <FogCanvas parallax />
 
       <Content>
-        <Eyebrow>{profile.location}</Eyebrow>
-        <Heading1>{profile.role}</Heading1>
+        <Eyebrow>
+          {profile.role} · {profile.location}
+        </Eyebrow>
+        <Heading1>{profile.name}</Heading1>
         <Copy>{profile.summary}</Copy>
         <Actions>
           <Button as="a" href="#work" $variant="primary">

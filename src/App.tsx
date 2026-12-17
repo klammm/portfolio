@@ -4,6 +4,7 @@ import styled from 'styled-components';
 import { Footer } from './components/layout/Footer';
 import { Header } from './components/layout/Header';
 import { HomePage } from './pages/HomePage';
+import { NotFoundPage } from './pages/NotFoundPage';
 import type { ThemeName } from './theme/theme';
 
 // Code-split: the markdown/syntax-highlighting pipeline (react-markdown +
@@ -39,6 +40,7 @@ export default function App({ theme, onToggleTheme }: AppProps) {
             <Route path="/blog/:slug" element={<BlogPostPage />} />
             <Route path="/playground" element={<PlaygroundIndexPage />} />
             <Route path="/playground/:slug" element={<PlaygroundDemoPage />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>
       </main>

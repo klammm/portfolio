@@ -87,8 +87,8 @@ const Highlights = styled.ul`
   }
 `;
 
-export function ExperienceRow({ item }: { item: ExperienceItem }) {
-  const [open, setOpen] = useState(false);
+export function ExperienceRow({ item, defaultOpen = false }: { item: ExperienceItem; defaultOpen?: boolean }) {
+  const [open, setOpen] = useState(defaultOpen);
   const panelId = `experience-${item.company.toLowerCase().replace(/\s+/g, '-')}`;
 
   return (

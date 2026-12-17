@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import styled from 'styled-components';
 import { demos } from '../features/playground/registry';
 import { Eyebrow, Heading2 } from '../components/shared/SectionHeading';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 const Section = styled.section`
   padding: 5.5rem 6vw 7rem;
@@ -49,6 +50,8 @@ const DemoDescription = styled.p`
 `;
 
 export function PlaygroundIndexPage() {
+  usePageMeta('Playground', 'Small React demos, live in the browser.');
+
   return (
     <Section aria-labelledby="playground-title">
       <Intro>

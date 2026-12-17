@@ -16,11 +16,7 @@ const Section = styled.section`
 const Grid = styled.div`
   display: grid;
   gap: 1rem;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-
-  @media (max-width: 1040px) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 
   @media (max-width: 760px) {
     grid-template-columns: 1fr;
@@ -77,7 +73,7 @@ const Impact = styled.strong`
 
 function ProjectCard({ project }: { project: Project }) {
   return (
-    <Card as={project.url ? 'a' : 'article'} href={project.url}>
+    <Card {...(project.url && { as: 'a', href: project.url, target: '_blank', rel: 'noreferrer' })}>
       <Topline>
         <span>{project.tag}</span>
         {project.url && <ArrowUpRight size={18} />}

@@ -3,6 +3,7 @@ import { Link, Navigate, useParams } from 'react-router';
 import styled from 'styled-components';
 import { getDemoBySlug } from '../features/playground/registry';
 import { DemoFrame } from '../features/playground/DemoFrame';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 const Section = styled.section`
   padding: 4rem 6vw 7rem;
@@ -44,6 +45,7 @@ const Description = styled.p`
 export function PlaygroundDemoPage() {
   const { slug } = useParams<{ slug: string }>();
   const demo = slug ? getDemoBySlug(slug) : undefined;
+  usePageMeta(demo?.title, demo?.description.trim());
 
   if (!demo) {
     return <Navigate to="/playground" replace />;
