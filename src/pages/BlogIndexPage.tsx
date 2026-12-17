@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import styled from 'styled-components';
 import { getAllPosts } from '../features/blog/blog';
 import { Eyebrow, Heading2 } from '../components/shared/SectionHeading';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 const Section = styled.section`
   padding: 5.5rem 6vw 7rem;
@@ -78,6 +79,7 @@ function formatDate(iso: string) {
 }
 
 export function BlogIndexPage() {
+  usePageMeta('Blog', 'Notes on frontend work, mostly.');
   const posts = getAllPosts();
 
   return (

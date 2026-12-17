@@ -1,3 +1,4 @@
+import { Suspense, use } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { Link, Navigate, useParams } from 'react-router';
 import ReactMarkdown from 'react-markdown';
@@ -5,9 +6,10 @@ import remarkGfm from 'remark-gfm';
 import rehypeHighlight from 'rehype-highlight';
 import rehypeSlug from 'rehype-slug';
 import styled from 'styled-components';
-import { getPostBySlug } from '../features/blog/blog';
+import { getPostBySlug, loadPostContent } from '../features/blog/blog';
 import { DemoFrame } from '../features/playground/DemoFrame';
 import { getDemoBySlug } from '../features/playground/registry';
+import { usePageMeta } from '../hooks/usePageMeta';
 import { Prose } from '../theme/Prose';
 
 const Section = styled.section`
@@ -63,10 +65,19 @@ function formatDate(iso: string) {
   return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 }
 
+function PostBody({ slug }: { slug: string }) {
+  return (
+    <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeSlug, rehypeHighlight]}>
+      {use(loadPostContent(slug))}
+    </ReactMarkdown>
+  );
+}
+
 export function BlogPostPage() {
   const { slug } = useParams<{ slug: string }>();
   const post = slug ? getPostBySlug(slug) : undefined;
   const demo = post?.demo ? getDemoBySlug(post.demo) : undefined;
+  usePageMeta(post?.title, post?.excerpt);
 
   if (!post) {
     // Unknown slug — send back to the index rather than showing a dead page.
@@ -86,9 +97,9 @@ export function BlogPostPage() {
         </PostHeader>
 
         <Prose>
-          <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeSlug, rehypeHighlight]}>
-            {post.content}
-          </ReactMarkdown>
+          <Suspense fallback={null}>
+            <PostBody slug={post.slug} />
+          </Suspense>
         </Prose>
 
         {/* Optional live demo referenced by the post's `demo:` frontmatter field.
