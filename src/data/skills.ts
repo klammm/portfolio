@@ -15,7 +15,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     label: 'Quality',
-    items: ['Storybook', 'Chromatic', 'Cypress', 'Jest'],
+    items: ['Storybook', 'Chromatic', 'Cypress', 'Jest', 'Vitest'],
   },
   {
     label: 'Practices',

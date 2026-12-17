@@ -7,6 +7,17 @@ export type ExperienceItem = {
 
 export const experience: ExperienceItem[] = [
   {
+    company: 'Siteline',
+    role: 'Software Engineer',
+    dates: 'Oct 2026 - Present',
+    highlights: [
+      'Ship full-stack features for a construction billing platform used by trade contractors, working across a React, Apollo GraphQL, and Node.js TypeScript monorepo, from Postgres migrations and resolvers to the UI.',
+      'Made vendor lien waivers signable on mobile by reworking the form-signing header, actions, and signature dialog for small screens.',
+      'Built a banner that detects schedule-of-values changes coming from GC portal integrations (Procore, Textura, GCPay), an export of fully billed projects, and saved email subject lines for pay app submissions.',
+      'Wrote the team’s frontend guidelines on when to use useEffect, and backed each feature with Vitest coverage.',
+    ],
+  },
+  {
     company: 'Rewst',
     role: 'Senior Frontend Engineer',
     dates: 'May 2024 - Jan 2026',

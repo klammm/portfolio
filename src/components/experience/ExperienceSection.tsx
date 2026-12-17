@@ -26,14 +26,14 @@ export function ExperienceSection() {
       <Reveal>
         <SectionHeading
           eyebrow="Experience"
-          title="Frontend work across automation, ecommerce, and internal tooling."
+          title="Product engineering across construction billing, automation, and ecommerce."
           id="experience-title"
         />
       </Reveal>
       <Timeline>
         {experience.map((item, i) => (
           <Reveal key={item.company} delay={(i + 1) * 0.1}>
-            <ExperienceRow item={item} />
+            <ExperienceRow item={item} defaultOpen={i === 0} />
           </Reveal>
         ))}
       </Timeline>
